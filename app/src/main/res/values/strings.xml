@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">Astro Drift</string>
+    <string name="tagline">SURVIVE THE ASTEROID SECTORS</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="play_without_sign_in">Play Without Signing In</string>
+    <string name="guest_mode_note">Guest scores are saved locally on this device. Sign in anytime for cloud sync.</string>
+    <string name="guest_callsign">Guest Pilot</string>
+    <string name="guest_badge">LOCAL GUEST</string>
+    <string name="sign_in_short">Sign In</string>
+    <string name="auth_subtitle">Sync your high scores, sector records, and flight telemetry across every launch.</string>
+    <string name="auth_briefing_title">FLIGHT BRIEFING</string>
+    <string name="auth_briefing_swipe">Swipe left or right to steer your starfighter.</string>
+    <string name="auth_briefing_damage">Small rocks strike fast for minor hull damage; giant monoliths drift slowly and deal devastating impact.</string>
+    <string name="auth_briefing_powerups">Capture glowing crystal asteroids on the field to arm tactical power-ups.</string>
+
+    <string name="launch_mission">LAUNCH MISSION</string>
+    <string name="hangar_title">FLIGHT DECK</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="pilot_callsign_fallback">Star Pilot</string>
+    <string name="stat_high_score">HIGH SCORE</string>
+    <string name="stat_best_sector">BEST SECTOR</string>
+    <string name="stat_missions">MISSIONS</string>
+    <string name="stat_powerups">CAPTURED</string>
+    <string name="field_manual_title">ASTEROID &amp; POWER-UP INTEL</string>
+    <string name="recent_logs_title">RECENT FLIGHT LOGS</string>
+    <string name="empty_logs_title">No missions logged yet</string>
+    <string name="empty_logs_hint">Launch your starfighter and survive the first asteroid wave to record telemetry.</string>
+    <string name="clear_logs">Clear Logs</string>
+
+    <string name="hud_score">SCORE</string>
+    <string name="hud_sector">SECTOR %1$d</string>
+    <string name="hud_hull">HULL %1$d%%</string>
+    <string name="hud_lives_desc">Remaining ship lives: %1$d of 3</string>
+    <string name="pause_game">Pause mission</string>
+    <string name="resume_game">RESUME</string>
+    <string name="abort_to_hangar">RETURN TO FLIGHT DECK</string>
+    <string name="paused_title">MISSION PAUSED</string>
+
+    <string name="powerup_bay_header">POWER-UP QUEUE (%1$d/3)</string>
+    <string name="powerup_bay_empty">EMPTY</string>
+    <string name="powerup_bay_capture_hint">Capture crystals to queue up to 3</string>
+    <string name="powerup_bay_tap_to_use">TAP SLOT</string>
+    <string name="powerup_slot_desc">Power-up slot %1$d</string>
+
+    <string name="powerup_shield_name">AEGIS SHIELD</string>
+    <string name="powerup_shield_desc">Absorbs the next asteroid collision with zero hull loss.</string>
+    <string name="powerup_repair_name">NANO REPAIR</string>
+    <string name="powerup_repair_desc">Restores +50% hull integrity, or +1 life if hull is full.</string>
+    <string name="powerup_chrono_name">CHRONO SLOW</string>
+    <string name="powerup_chrono_desc">Slows all incoming asteroids by 55% for 6 seconds.</string>
+    <string name="powerup_nova_name">NOVA PULSE</string>
+    <string name="powerup_nova_desc">Shatters every asteroid currently on the field for bonus points.</string>
+
+    <string name="asteroid_small_title">Fast Shard</string>
+    <string name="asteroid_small_desc">High speed • 25 Hull Damage</string>
+    <string name="asteroid_medium_title">Iron Boulder</string>
+    <string name="asteroid_medium_desc">Medium speed • 50 Hull Damage</string>
+    <string name="asteroid_large_title">Molten Monolith</string>
+    <string name="asteroid_large_desc">Slow drift • 100 Hull Damage (1 Life)</string>
+    <string name="asteroid_prism_title">Prism Relic</string>
+    <string name="asteroid_prism_desc">Fly through to capture a Power-Up</string>
+
+    <string name="game_over_title">HULL BREACHED</string>
+    <string name="game_over_new_record">NEW HIGH SCORE!</string>
+    <string name="play_again">FLY AGAIN</string>
+    <string name="swipe_hint">SWIPE LEFT OR RIGHT TO DODGE</string>
+    <string name="saving_telemetry">Syncing flight telemetry…</string>
+    <string name="retry">Retry</string>
+</resources>

@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidPilotProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+             data.highScore is int && data.highScore >= 0 && data.highScore <= 100000000 &&
+             data.highestLevel is int && data.highestLevel >= 1 && data.highestLevel <= 1000 &&
+             data.totalRuns is int && data.totalRuns >= 0 && data.totalRuns <= 1000000 &&
+             data.totalPowerUpsCaptured is int && data.totalPowerUpsCaptured >= 0 && data.totalPowerUpsCaptured <= 1000000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMissionRun(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.score is int && data.score >= 0 && data.score <= 100000000 &&
+             data.levelReached is int && data.levelReached >= 1 && data.levelReached <= 1000 &&
+             data.asteroidsDodged is int && data.asteroidsDodged >= 0 && data.asteroidsDodged <= 1000000 &&
+             data.powerUpsCaptured is int && data.powerUpsCaptured >= 0 && data.powerUpsCaptured <= 1000000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'highScore', 'highestLevel',
+                         'totalRuns', 'totalPowerUpsCaptured', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'highScore', 'highestLevel',
+                         'totalRuns', 'totalPowerUpsCaptured', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidPilotProfile(incoming());
+
+      allow update: if isValidId(userId) &&
+                       isValidPilotProfile(incoming()) &&
+                       isOwner(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'highScore', 'highestLevel',
+                         'totalRuns', 'totalPowerUpsCaptured', 'updatedAt'
+                       ]);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /runs/{runId} {
+        allow get: if isValidId(userId) && isValidId(runId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isValidId(userId) &&
+                         isValidId(runId) &&
+                         isOwner(userId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll([
+                           'userId', 'score', 'levelReached',
+                           'asteroidsDodged', 'powerUpsCaptured', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'score', 'levelReached',
+                           'asteroidsDodged', 'powerUpsCaptured', 'createdAt'
+                         ]) &&
+                         isValidMissionRun(incoming());
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId) && isValidId(runId) && isOwner(userId);
+      }
+    }
+  }
+}

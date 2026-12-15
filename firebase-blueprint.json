@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "PilotProfile": {
+      "title": "PilotProfile",
+      "description": "Authenticated player's career telemetry, high score, and unlocked sector progress.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Pilot callsign or Google display name."
+        },
+        "highScore": {
+          "type": "integer",
+          "description": "Highest single-run score achieved."
+        },
+        "highestLevel": {
+          "type": "integer",
+          "description": "Highest asteroid sector level reached."
+        },
+        "totalRuns": {
+          "type": "integer",
+          "description": "Total completed missions."
+        },
+        "totalPowerUpsCaptured": {
+          "type": "integer",
+          "description": "Cumulative special field power-ups captured."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "highScore",
+        "highestLevel",
+        "totalRuns",
+        "totalPowerUpsCaptured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MissionRun": {
+      "title": "MissionRun",
+      "description": "Immutable flight telemetry record for a single Astro Drift mission run.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Final mission score."
+        },
+        "levelReached": {
+          "type": "integer",
+          "description": "Highest sector level survived in the mission."
+        },
+        "asteroidsDodged": {
+          "type": "integer",
+          "description": "Count of asteroids evaded during the run."
+        },
+        "powerUpsCaptured": {
+          "type": "integer",
+          "description": "Count of special field power-ups captured during the run."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "score",
+        "levelReached",
+        "asteroidsDodged",
+        "powerUpsCaptured",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PilotProfile" },
+      "description": "Per-user pilot career profile and high-score stats."
+    },
+    "/users/{userId}/runs/{runId}": {
+      "schema": { "$ref": "#/entities/MissionRun" },
+      "description": "User-scoped mission flight logs sorted by recency or score."
+    }
+  }
+}

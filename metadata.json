@@ -1,0 +1,6 @@
+{
+  "name": "Astro Drift",
+  "description": "Arcade space survival game where you pilot a starfighter through escalating asteroid fields, capture field power-ups, and save high scores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
